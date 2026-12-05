@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Business Russia AI</title>
+<meta name="description" content="Business Russia AI: комьюнити предпринимателей и внедрение ИИ под ключ.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:#090909;--paper:#f5f3ee;--line:#c5c1b6;--g:clamp(22px,6vw,104px);font-family:Arial,Helvetica,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper)}
+a,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto 1fr;padding:25px var(--g) 20px;text-align:center;align-items:center}
+.hero-inner{grid-row:2}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0}
+h1{font-size:clamp(48px,9vw,154px);letter-spacing:-.072em;line-height:.98;text-wrap:balance}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:clamp(26px,5vh,56px) auto 0}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 23px;text-decoration:none;border:1px solid #838383;border-radius:8px;color:var(--paper);font-size:15px;line-height:1.2;transition:background .16s,color .16s}
+.action.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.action.primary:focus-visible{outline-color:var(--paper)}
+@media(hover:hover){.action:hover{background:#242424;color:var(--paper)}.action.primary:hover{background:#dedbd3;color:var(--ink)}}
+.down{grid-row:3;align-self:end;justify-self:center;display:grid;place-items:center;width:48px;height:48px;color:inherit;text-decoration:none;font-size:23px}
+.directions{background:var(--paper);color:var(--ink);padding:clamp(48px,10vw,148px) var(--g)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1450px;margin:auto;border-block:1px solid var(--line)}
+.direction{padding:clamp(25px,4vw,62px) 0;scroll-margin:20px}
+.direction:first-child{padding-right:clamp(22px,4vw,62px);border-right:1px solid var(--line)}
+.direction:last-child{padding-left:clamp(22px,4vw,62px)}
+h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
+.lead{font-size:clamp(16px,1.6vw,23px);line-height:1.5;max-width:34ch;margin:25px 0}
+.more{display:inline-flex;align-items:center;gap:12px;width:fit-content;min-height:44px;color:inherit;font-size:14px;font-weight:700;text-decoration:none}
+.more span:first-child{text-decoration:underline;text-underline-offset:5px}
+.external-icon{width:17px;height:17px;flex:none}
+@media(max-width:620px){.hero{padding-inline:20px}h1{max-width:8ch;margin:auto}.actions{display:grid;width:min(100%,290px);gap:10px}.grid{grid-template-columns:1fr}.direction:first-child{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.direction:last-child{padding-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+.hero{background:#000}
+.hero-inner{position:relative}
+.motion-title{position:relative;width:min(87vw,calc(100svh - 180px),640px);min-width:0;max-width:none;aspect-ratio:1;margin:0 auto}
+.motion-still,.motion-video{display:block;width:100%;height:100%;object-fit:contain}
+.motion-video{display:none;position:absolute;inset:0}
+.motion-title[data-moving] .motion-video{display:block}
+.motion-title[data-moving] .motion-still{visibility:hidden}
+.hero .actions{margin-top:clamp(8px,2vh,21px)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.motion-title[data-moving] .motion-video{display:none}.motion-title[data-moving] .motion-still{visibility:visible}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="name">
+<div class="hero-inner">
+<h1 id="name" class="motion-title">
+<span class="sr-only">Business Russia AI</span>
+<img class="motion-still" src="bra-motion-still.webp?v=refraction" alt="" width="800" height="800">
+<video class="motion-video" src="bra-motion.mp4?v=refraction" poster="bra-motion-still.webp?v=refraction" muted playsinline loop preload="none" aria-hidden="true"></video>
+</h1>
+<nav class="actions" aria-label="Два направления">
+<a class="action primary" href="#community">Вступить в комьюнити</a>
+<a class="action" href="#agency">Внедрить ИИ в бизнес</a>
+</nav>
+</div>
+<a class="down" href="#directions" aria-label="К описанию направлений">↓</a>
+</section>
+<section class="directions" id="directions" aria-label="Комьюнити и интеграция Business Russia AI">
+<div class="grid">
+<article class="direction" id="community" aria-labelledby="community-title">
+<h2 id="community-title">Комьюнити</h2>
+<p class="lead">Для предпринимателей, которые хотят сами разобраться, как применять ИИ в бизнесе, и перенять опыт коллег.</p>
+<a class="more" href="BRA-Community.html" aria-label="Узнать подробнее о комьюнити"><span>Узнать подробнее</span><svg class="external-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M14 4h6v6m0-6-9 9"/></svg></a>
+</article>
+<article class="direction" id="agency" aria-labelledby="agency-title">
+<h2 id="agency-title">Интеграция</h2>
+<p class="lead">Внедряем ИИ в ваш бизнес под ключ: разбираемся в процессе, разрабатываем решение и запускаем его.</p>
+<a class="more" role="link" aria-disabled="true" aria-label="Узнать подробнее об интеграции"><span>Узнать подробнее</span><svg class="external-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M14 4h6v6m0-6-9 9"/></svg></a>
+</article>
+</div>
+</section>
+</main>
+<script>
+const title=document.querySelector('.motion-title');
+const video=title.querySelector('video');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const sync=async()=>{
+  if(reduce.matches){
+    video.pause();
+    title.removeAttribute('data-moving');
+    return;
+  }
+  try{
+    await video.play();
+    if(!reduce.matches)title.setAttribute('data-moving','');
+  }catch{title.removeAttribute('data-moving');}
+};
+video.addEventListener('error',()=>title.removeAttribute('data-moving'));
+reduce.addEventListener('change',()=>{void sync();});
+void sync();
+</script>
+</body>
+</html>
