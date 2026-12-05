@@ -22,7 +22,6 @@ h1{font-size:clamp(48px,9vw,154px);letter-spacing:-.072em;line-height:.98;text-w
 .action.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .action.primary:focus-visible{outline-color:var(--paper)}
 @media(hover:hover){.action:hover{background:#242424;color:var(--paper)}.action.primary:hover{background:#dedbd3;color:var(--ink)}}
-.down{grid-row:3;align-self:end;justify-self:center;display:grid;place-items:center;width:48px;height:48px;color:inherit;text-decoration:none;font-size:23px}
 .directions{background:var(--paper);color:var(--ink);padding:clamp(48px,10vw,148px) var(--g)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1450px;margin:auto;border-block:1px solid var(--line)}
 .direction{padding:clamp(25px,4vw,62px) 0;scroll-margin:20px}
@@ -56,12 +55,8 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
 <img class="motion-still" src="bra-motion-still.webp?v=refraction" alt="" width="800" height="800">
 <video class="motion-video" src="bra-motion.mp4?v=refraction" poster="bra-motion-still.webp?v=refraction" muted playsinline loop preload="none" aria-hidden="true"></video>
 </h1>
-<nav class="actions" aria-label="Два направления">
-<a class="action primary" href="#community">Вступить в комьюнити</a>
-<a class="action" href="#agency">Внедрить ИИ в бизнес</a>
-</nav>
+<div class="actions"><a class="action primary" href="#directions">Узнать подробнее</a></div>
 </div>
-<a class="down" href="#directions" aria-label="К описанию направлений">↓</a>
 </section>
 <section class="directions" id="directions" aria-label="Комьюнити и интеграция Business Russia AI">
 <div class="grid">
