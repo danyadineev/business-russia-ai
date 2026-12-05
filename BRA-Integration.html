@@ -30,6 +30,18 @@ h2{font-size:clamp(34px,6vw,84px);line-height:1.04;letter-spacing:-.055em}
 .index{font:400 12px/1.3 Arial,Helvetica,sans-serif;padding-top:.45em;color:#514e47}
 .area h3{font-size:clamp(28px,3.8vw,62px);line-height:1.04;letter-spacing:-.045em;text-wrap:pretty}
 .area p{grid-column:2;font:clamp(16px,1.45vw,21px)/1.45 Arial,Helvetica,sans-serif;margin:0;max-width:36ch;text-wrap:pretty}
+.example-link{grid-column:2;display:inline-flex;align-items:center;width:fit-content;min-height:44px;color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.example-link:hover,.return:hover{color:#514e47}
+.examples{margin-top:clamp(54px,9vw,132px)}
+.examples h2{margin-bottom:clamp(28px,4vw,48px)}
+.example{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1fr);gap:clamp(14px,3vw,54px);border-top:1px solid var(--line);padding:clamp(24px,4vw,58px) 0}
+.example:last-of-type{border-bottom:1px solid var(--line)}
+.example h3{font-size:clamp(28px,3.8vw,56px);line-height:1;letter-spacing:-.043em}
+.example ul{margin:0;padding-left:1.15em;font:clamp(16px,1.45vw,20px)/1.5 Arial,Helvetica,sans-serif}
+.example li+li{margin-top:14px}
+.example:target{background:#eeebe2}
+.return{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:inherit;font-size:14px;text-underline-offset:4px}
+@media(max-width:700px){.example{grid-template-columns:1fr}}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.grid .area{border-right:0;padding-inline:0}}
 @media(max-width:360px){h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -40,17 +52,25 @@ h2{font-size:clamp(34px,6vw,84px);line-height:1.04;letter-spacing:-.055em}
 <section class="hero" aria-labelledby="integration-title">
 <a class="back" href="./#directions"><span aria-hidden="true">←</span> На главную</a>
 <h1 id="integration-title"><span>Вы управляете бизнесом.</span><span>Мы внедряем ИИ.</span></h1>
-<a class="down" href="#automation" aria-label="Что можно автоматизировать">↓</a>
+<a class="down" href="#automation" aria-label="Что уже можно автоматизировать">↓</a>
 </section>
 <section class="content" id="automation" aria-labelledby="automation-title">
-<h2 id="automation-title">Что можно автоматизировать</h2>
+<h2 id="automation-title">Что уже можно автоматизировать</h2>
 <p class="lead">Вам не нужно подбирать инструменты и собирать всё вручную. Мы разбираемся в вашем процессе, настраиваем решение и запускаем его.</p>
 <div class="grid">
-<article class="area"><span class="index" aria-hidden="true">(01)</span><h3>Продажи</h3><p>Собрать заявки в CRM, передать их менеджерам и напомнить о следующем шаге.</p></article>
-<article class="area"><span class="index" aria-hidden="true">(02)</span><h3>Управление</h3><p>Превратить итоги встреч в задачи с ответственными и показать, где срываются сроки.</p></article>
-<article class="area"><span class="index" aria-hidden="true">(03)</span><h3>Финансы</h3><p>Разнести платежи по статьям, сверить выписки и собрать отчёт о движении денег.</p></article>
-<article class="area"><span class="index" aria-hidden="true">(04)</span><h3>Рабочее пространство</h3><p>Связать документы, задачи и чаты команды. Настроить доступы и поиск по базе знаний.</p></article>
+<article class="area"><span class="index" aria-hidden="true">(01)</span><h3>Продажи</h3><p>Собрать заявки в CRM, передать их менеджерам и напомнить о следующем шаге.</p><a class="example-link" href="#sales-examples" aria-label="Посмотреть примеры для продаж">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(02)</span><h3>Управление</h3><p>Превратить итоги встреч в задачи с ответственными и показать, где срываются сроки.</p><a class="example-link" href="#ops-examples" aria-label="Посмотреть примеры для управления">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(03)</span><h3>Финансы</h3><p>Разнести платежи по статьям, сверить выписки и собрать отчёт о движении денег.</p><a class="example-link" href="#finance-examples" aria-label="Посмотреть примеры для финансов">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(04)</span><h3>Рабочее пространство</h3><p>Связать документы, задачи и чаты команды. Настроить доступы и поиск по базе знаний.</p><a class="example-link" href="#workspace-examples" aria-label="Посмотреть примеры для рабочего пространства">Посмотреть примеры</a></article>
 </div>
+<section class="examples" aria-labelledby="examples-title">
+<h2 id="examples-title">Примеры автоматизации</h2>
+<article class="example" id="sales-examples" aria-labelledby="sales-example-title"><h3 id="sales-example-title">Продажи</h3><ul><li>Заявка из формы или чата попадает в CRM, а ответственный менеджер получает уведомление.</li><li>После звонка в карточке сделки появляются краткое резюме и задача на следующий контакт.</li></ul></article>
+<article class="example" id="ops-examples" aria-labelledby="ops-example-title"><h3 id="ops-example-title">Управление</h3><ul><li>После планёрки из записи собирается список задач, ответственных и сроков. Руководитель подтверждает его перед отправкой.</li><li>В конце дня руководитель получает список просроченных задач и причин задержек, которые отметила команда.</li></ul></article>
+<article class="example" id="finance-examples" aria-labelledby="finance-example-title"><h3 id="finance-example-title">Финансы</h3><ul><li>Платежи из выписки распределяются по статьям. Спорные операции уходят на проверку финансисту.</li><li>Из фактических поступлений и списаний собирается отчёт о движении денег.</li></ul></article>
+<article class="example" id="workspace-examples" aria-labelledby="workspace-example-title"><h3 id="workspace-example-title">Рабочее пространство</h3><ul><li>Сотрудник задаёт вопрос в рабочем чате и получает ответ со ссылкой на нужный документ.</li><li>Новичок получает список первых задач и доступы к рабочим сервисам по своей роли.</li></ul></article>
+<a class="return" href="#automation">К направлениям</a>
+</section>
 </section>
 </main>
 </body>
