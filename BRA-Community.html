@@ -14,29 +14,22 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:6px}
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;align-items:center;padding:clamp(20px,4vh,44px) var(--g) 20px;background:var(--ink);color:var(--paper)}
 .back{justify-self:start;color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:14px}
 .back:hover{text-decoration:underline;text-underline-offset:5px}
-h1{font-family:Arial,Helvetica,sans-serif;font-weight:900;text-transform:uppercase;max-width:20ch;font-size:clamp(32px,6.65vw,112px);letter-spacing:.015em;font-kerning:none;line-height:.98;margin:24px 0;text-wrap:pretty}
+h1,.join h2,.join p{font-family:Arial,Helvetica,sans-serif;font-weight:900;text-transform:uppercase;max-width:20ch;font-size:clamp(32px,6.65vw,112px);letter-spacing:.015em;font-kerning:none;line-height:.98;margin:24px 0;text-wrap:pretty}
 .down{display:grid;place-items:center;justify-self:start;width:44px;height:44px;color:inherit;text-decoration:none;font-size:22px}
 .content{padding:clamp(52px,8vw,130px) var(--g);max-width:1658px;margin:0}
 h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0}
 h2{max-width:22ch;font-size:clamp(34px,5.45vw,84px);line-height:1.04;letter-spacing:-.055em}
-.cards{margin:clamp(38px,6vw,76px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none}
-.card{min-width:0;border:1px solid var(--line);padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column}
-.num{font-size:12px;letter-spacing:.14em}
 h3{margin:30px 0 16px;font-size:clamp(25px,2.85vw,41px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
-.card p,.closing{font:clamp(16px,1.4vw,20px)/1.48 Georgia,'Times New Roman',serif;margin:0 0 26px}
-.card .price{border-top:1px solid var(--line);padding-top:17px;margin:auto 0 0}
-.closing{max-width:57ch;margin:clamp(35px,5vw,65px) 0 0}
-@media(max-width:360px){h1{font-size:29px}}
-@media(max-width:770px){.cards{grid-template-columns:1fr}.card{padding:22px}.card h3{margin-top:20px}}
+@media(max-width:360px){h1,.join h2,.join p{font-size:29px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .workflow{margin:clamp(34px,5vw,70px) 0 0;border-block:1px solid var(--line);padding:clamp(20px,3vw,40px) 0}
 .workflow h3{margin:0;font-size:clamp(27px,3.8vw,56px);line-height:1.04;text-wrap:pretty}
 .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 0}
-.route{min-width:0;border:1px solid var(--line);padding:clamp(16px,2.4vw,36px)}
+.route{--step-gutter:28px;min-width:0;border:1px solid var(--line);padding:clamp(16px,2.4vw,36px)}
 .route.with{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.route h4{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px;font:700 13px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase}.route h4 span{white-space:nowrap;letter-spacing:.04em}.route:not(.with) .steps{gap:9px}
+.route h4{margin:0 0 18px;padding-left:var(--step-gutter);font:700 clamp(16px,1.65vw,22px)/1.22 Arial,Helvetica,sans-serif;letter-spacing:.065em;text-transform:uppercase}.route:not(.with) .steps{gap:9px}
 .steps{display:grid;gap:14px;list-style:none;padding:0;margin:0}
-.steps li{position:relative;padding-left:28px;font:clamp(16px,1.35vw,22px)/1.34 Georgia,'Times New Roman',serif}
+.steps li{position:relative;padding-left:var(--step-gutter);font:clamp(16px,1.35vw,22px)/1.34 Georgia,'Times New Roman',serif}
 .steps li::before{content:'↓';position:absolute;left:0;top:.05em;font:17px/1.2 Arial,Helvetica,sans-serif}
 .steps li:first-child::before{content:'●';font-size:10px;top:.55em}
 .steps li b{font-weight:700}
@@ -46,19 +39,57 @@ h3{margin:30px 0 16px;font-size:clamp(25px,2.85vw,41px);line-height:1.04;letter-
 .workflow-note p{margin:0;font:clamp(16px,1.35vw,20px)/1.4 Georgia,'Times New Roman',serif}
 @media(max-width:700px){.routes,.workflow-note{grid-template-columns:1fr}}
 .steps mark{display:inline;padding:.11em .31em;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:0}
-.steps .retry mark{background:#713244;color:#fff4ef}
+.steps li>mark:first-child{margin-left:-.31em}.steps .retry mark{background:#713244;color:#fff4ef}
 .route.with .steps mark{background:#d6e5d3;color:#193e2c}
 .step-question,.step-detail{display:block;margin-top:3px;font-size:.86em;line-height:1.35}
 .step-question{color:#514e47}
 .step-detail{color:#d8d6d0}
-.line-cluster{display:inline-block;white-space:nowrap;max-width:100%;overflow-wrap:normal}
-#practice-title{max-width:none;font-size:clamp(23px,4vw,60px);line-height:1.04;text-wrap:normal}
-.workflow-note{grid-template-columns:1fr}
-.retry-detail{display:inline}
-.workflow-note .line-cluster:first-child{letter-spacing:-.02em}
-@media (min-width:541px) and (max-width:850px){.retry-detail{display:block;margin-top:3px}.steps .retry::before{top:.67em}}
-@media(max-width:540px){.route{padding:16px}.steps li{padding-left:22px}.retry-detail{display:block;margin-top:3px}.steps .retry::before{top:.67em}}
-@media(max-width:340px){#practice-title{font-size:22px}}
+#practice-title,#reviews-title{max-width:none;font-size:clamp(34px,6vw,84px)}
+.workflow h3{max-width:45ch;font-size:clamp(19px,2.4vw,34px);line-height:1.25;letter-spacing:-.02em}
+.workflow h3 span,.step-question>span,.step-detail>span{display:inline-block;max-width:100%}
+.steps .retry mark.success{background:#d6e5d3;color:#193e2c}
+.workflow-note{display:block;border-top:1px solid #625f58;margin-top:22px;padding-top:16px}
+.workflow-note h4{font-size:clamp(14px,1.35vw,18px);margin-bottom:12px}
+.outcome-list{display:grid;grid-template-columns:1fr;gap:12px;margin:0;padding:0;list-style:none;color:#d8d6d0;font:clamp(16px,1.35vw,20px)/1.4 Georgia,'Times New Roman',serif}
+.outcome-list li{position:relative;padding-left:var(--step-gutter);color:var(--paper);text-wrap:balance}.result-check{position:absolute;left:0;top:.08em;color:#d6e5d3;font:700 16px/1.2 Arial,Helvetica,sans-serif}
+@media(max-width:700px){.outcome-list{grid-template-columns:1fr;gap:12px}}
+@media(max-width:540px){.route{--step-gutter:22px;padding:16px}}
+.join{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:clamp(52px,8vw,130px) var(--g);background:var(--ink);color:var(--paper)}
+.join h2,.join p{margin:0}.join p{margin-top:clamp(28px,5vw,70px)}
+.join-link{justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:clamp(18px,3vw,34px);color:var(--paper);font:400 12px/1.3 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.join-link:hover{color:#d8d6d0}
+.reviews{padding:clamp(48px,7vw,110px) 0;color:#101010;background:#fff}
+.reviews-head{padding-inline:var(--g)}
+.reviews-colon{font-size:.52em}
+.reviews-window{overflow:clip;margin-top:clamp(38px,5.3vw,90px)}
+.reviews-belt,.reviews-track{display:flex;width:max-content}
+.reviews-track{--review-gap:clamp(12px,1.1vw,20px);gap:var(--review-gap);padding-right:var(--review-gap)}
+.reviews-belt{margin-left:var(--g)}
+.reviews-belt.is-moving{animation:reviews-loop var(--review-time) linear infinite}
+.reviews-belt.is-moving:not(.is-visible){animation-play-state:paused}
+@keyframes reviews-loop{to{transform:translateX(var(--review-shift))}}
+.review-card{flex:0 0 min(31.7vw,610px);min-height:clamp(340px,31.7vw,600px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;margin:0;padding:clamp(23px,2.4vw,46px) clamp(20px,1.6vw,32px);border:1px solid #ccc;border-radius:2px}
+.review-card blockquote{margin:0;font:400 clamp(22px,2.1vw,33px)/1.16 Arial,Helvetica,sans-serif;letter-spacing:-.047em;text-wrap:pretty}
+.review-card figcaption{font:400 clamp(13px,1.2vw,20px)/1.3 Arial,Helvetica,sans-serif}
+.review-card figcaption span{display:block;color:#575757;font-size:.81em}
+.review-copy{display:none}
+.is-moving .review-copy{display:flex}
+.reviews-window.has-touch-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-behavior:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reviews-window.has-touch-scroll::-webkit-scrollbar{display:none}
+.has-touch-scroll .review-copy{display:flex}
+.has-touch-scroll .review-card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+@media(prefers-reduced-motion:reduce){
+  .reviews-window .reviews-belt{width:auto;margin-inline:var(--g);animation:none}
+  .reviews-window .reviews-track{display:grid;width:100%;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+  .reviews-window .review-copy{display:none}
+}
+.join-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:24px}
+.join-last{white-space:nowrap}
+.join .inline-news-link{margin:0 0 0 clamp(16px,3vw,54px);vertical-align:baseline;line-height:1.3;text-transform:none;letter-spacing:normal}
+.join-link svg{width:13px;height:13px;margin-left:7px;flex-shrink:0}
+@media(max-width:850px){.review-card{flex-basis:min(68vw,490px)}}
+@media(max-width:540px){.review-card{flex-basis:82vw;min-height:310px}}
 </style>
 </head>
 <body>
@@ -69,59 +100,51 @@ h3{margin:30px 0 16px;font-size:clamp(25px,2.85vw,41px);line-height:1.04;letter-
 <a class="down" href="#practice" aria-label="К рабочим решениям">↓</a>
 </section>
 <section class="content" id="practice" aria-labelledby="practice-title">
-<h2 id="practice-title"><span class="line-cluster">Показываем на простом</span> <span class="line-cluster">примере, следите за пальцами:</span></h2>
+<h2 id="practice-title">Следите за руками</h2>
 <section class="workflow" aria-labelledby="workflow-title">
-<h3 id="workflow-title">Передать финучёт ИИ</h3>
+<h3 id="workflow-title"><span>Представим ситуацию,</span> <span>вы хотите передать финучет ИИ.</span> <span>У вас есть два варианта:</span></h3>
 <div class="routes">
 <article class="route" aria-labelledby="without-title">
-<h4 id="without-title">Самостоятельно <span>10 шагов</span></h4>
+<h4 id="without-title">Самостоятельно</h4>
 <ol class="steps">
 <li>Выбрать ИИ.<span class="step-question">Codex, Claude или Cursor?</span></li>
 <li>Где запускать?<span class="step-question">Сервер или свой компьютер?</span></li>
 <li>Подписка и доступы.<span class="step-question">Лимиты? Доступ для команды?</span></li>
 <li>Описать учёт.<span class="step-question">Как передать контекст?</span></li>
-<li>Настроить автоматизацию.</li>
-<li class="retry"><mark>Первая ошибка.</mark> <span class="retry-detail">ИИ не понял правила.</span></li>
-<li>Переписать инструкции.</li>
-<li class="retry"><mark>Новый тупик.</mark> <span class="retry-detail">Сбой на рабочих данных.</span></li>
+<li>Настроить автоматизацию.<span class="step-question">Скиллы? Где хранить?</span></li>
+<li class="retry"><mark>ИИ не понял правила.</mark><span class="step-question">Десятки потерянных часов</span></li>
+<li>Найти обходной вариант.<span class="step-question">Работает, но на костыле.</span></li>
+<li class="retry"><mark>Сбой на рабочих данных.</mark><span class="step-question">Десятки потерянных часов</span></li>
 <li>Доработать и проверить.</li>
-<li>Довести до запуска.</li>
+<li class="retry outcome"><mark>Отказаться от внедрения.</mark><span class="step-question outcome-alt"><span>Если повезло:</span> <span><mark class="success">система работает.</mark></span></span></li>
 </ol>
 </article>
 <article class="route with" aria-labelledby="with-title">
-<h4 id="with-title">С комьюнити <span>3 шага</span></h4>
+<h4 id="with-title">С комьюнити</h4>
 <ol class="steps">
-<li><mark>Взять готовое решение</mark><span class="step-detail">ИИ, запуск и инструкции.</span></li>
-<li><mark>Адаптировать под себя</mark><span class="step-detail">Застряли? Спросите коллег.</span></li>
-<li><mark>Проверить и запустить</mark></li>
+<li><mark>Взять готовое решение</mark><span class="step-detail">С инструкцией по запуску.</span></li>
+<li><mark>Адаптировать под себя</mark><span class="step-detail"><span>Спросите коллег.</span> <span>Всегда подскажут.</span></span></li>
+<li><mark>ИИ ведёт ваш финучёт</mark></li>
 </ol>
+<section class="workflow-note" aria-labelledby="outcome-title">
+<h4 id="outcome-title">Результат</h4>
+
+<ul class="outcome-list">
+<li><span class="result-check" aria-hidden="true">✓</span>Система работает 24/7.</li>
+<li><span class="result-check" aria-hidden="true">✓</span>ИИ учитывает новые данные.</li>
+<li><span class="result-check" aria-hidden="true">✓</span>Вы переходите к другим задачам.</li>
+</ul>
+</section>
 </article>
 </div>
-<div class="workflow-note">
-<p><span class="line-cluster"><strong>Внедрил</strong> — решение работает</span> <span class="line-cluster">в бизнесе, а не только на демо.</span></p>
-</div>
 </section>
-<ol class="cards">
-<li class="card">
-<span class="num" aria-hidden="true">01</span>
-<h3>Сотни правок до результата</h3>
-<p>ИИ выдаёт «почти то». Вы снова объясняете задачу, правите детали и проверяете, не сломалось ли то, что уже работало.</p>
-<p class="price"><strong>Цена:</strong> часы на переделки.</p>
-</li>
-<li class="card">
-<span class="num" aria-hidden="true">02</span>
-<h3>Подобрать или написать скилл</h3>
-<p>Готовая инструкция для ИИ не ложится на ваш процесс. Приходится искать другую, переписывать свою и заново проверять её после обновлений.</p>
-<p class="price"><strong>Цена:</strong> время на поиск, настройку и повторные тесты.</p>
-</li>
-<li class="card">
-<span class="num" aria-hidden="true">03</span>
-<h3>Понять, где всё будет работать</h3>
-<p>Как собрать своего агента? Что запускать на компьютере, а для чего нужен сервер? Как связать это с тем, чем уже пользуется команда?</p>
-<p class="price"><strong>Цена:</strong> время уходит на технические вопросы ещё до запуска.</p>
-</li>
-</ol>
-<p class="closing"><strong>Спросите того, кто уже прошёл этот путь.</strong> Возьмите рабочую схему и адаптируйте её под свой бизнес вместо того, чтобы повторять чужие ошибки.</p>
+</section>
+<section class="join" aria-labelledby="join-title">
+<h2 id="join-title">Выбор за вами</h2>
+<p>Пока одни всё ещё сводят отчёты вручную, у других ИИ контролирует целые <span class="join-last">отделы.</span></p>
+<div class="join-actions" id="join-actions">
+<a class="join-link" href="BRA-Conditions.html">Узнать условия</a>
+</div>
 </section>
 </main>
 </body>
