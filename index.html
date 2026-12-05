@@ -18,10 +18,6 @@ a,summary{-webkit-tap-highlight-color:transparent}
 h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0}
 h1{font-size:clamp(48px,9vw,154px);letter-spacing:-.072em;line-height:.98;text-wrap:balance}
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:clamp(26px,5vh,56px) auto 0}
-.action{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 23px;text-decoration:none;border:1px solid #838383;border-radius:8px;color:var(--paper);font-size:15px;line-height:1.2;transition:background .16s,color .16s}
-.action.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.action.primary:focus-visible{outline-color:var(--paper)}
-@media(hover:hover){.action:hover{background:#242424;color:var(--paper)}.action.primary:hover{background:#dedbd3;color:var(--ink)}}
 .directions{background:var(--paper);color:var(--ink);padding:clamp(48px,10vw,148px) var(--g)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1450px;margin:auto;border-block:1px solid var(--line)}
 .direction{padding:clamp(25px,4vw,62px) 0;scroll-margin:20px}
@@ -35,13 +31,28 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
 @media(max-width:620px){.hero{padding-inline:20px}h1{max-width:8ch;margin:auto}.actions{display:grid;width:min(100%,290px);gap:10px}.grid{grid-template-columns:1fr}.direction:first-child{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.direction:last-child{padding-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 .hero{background:#000}
+@media(max-width:770px){.hero{min-height:100vh;min-height:100lvh}}
 .hero-inner{position:relative}
 .motion-title{position:relative;width:min(87vw,calc(100svh - 180px),640px);min-width:0;max-width:none;aspect-ratio:1;margin:0 auto}
 .motion-still,.motion-video{display:block;width:100%;height:100%;object-fit:contain}
 .motion-video{display:none;position:absolute;inset:0}
+.motion-title::after{content:"";position:absolute;inset:-1px;pointer-events:none;opacity:0;transition:opacity 380ms ease-out;background:radial-gradient(circle closest-side,transparent 68%,rgba(0,0,0,.24) 78%,rgba(0,0,0,.76) 91%,#000 100%)}
+.motion-title[data-assembling]:not([data-clear-edges])::after{opacity:1;transition:none}
+.motion-title::before{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;background:radial-gradient(circle closest-side,transparent 84%,rgba(0,0,0,.7) 94%,#000 100%)}
+
+
 .motion-title[data-moving] .motion-video{display:block}
 .motion-title[data-moving] .motion-still{visibility:hidden}
 .hero .actions{margin-top:clamp(8px,2vh,21px)}
+.hero-link{justify-self:center;margin-inline:auto}
+.hero-link:hover{color:#d8d6d0}
+@media(prefers-reduced-motion:no-preference){
+  .hero[data-cta-pending] .hero-link{visibility:hidden;opacity:0}
+  .hero[data-cta-ready] .hero-link{animation:hero-link-reveal 360ms ease-out both}
+  .hero-link:focus-visible{animation:none}
+}
+@keyframes hero-link-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.motion-title[data-moving] .motion-video{display:none}.motion-title[data-moving] .motion-still{visibility:visible}}
 </style>
@@ -53,9 +64,9 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
 <h1 id="name" class="motion-title">
 <span class="sr-only">Business Russia AI</span>
 <img class="motion-still" src="bra-motion-still.webp?v=refraction" alt="" width="800" height="800">
-<video class="motion-video" src="bra-motion.mp4?v=refraction" poster="bra-motion-still.webp?v=refraction" muted playsinline loop preload="none" aria-hidden="true"></video>
+<video class="motion-video" muted playsinline loop preload="none" aria-hidden="true"></video>
 </h1>
-<div class="actions"><a class="action primary" href="#directions">Узнать подробнее</a></div>
+<div class="actions"><a class="more hero-link" href="#directions"><span>Узнать подробнее</span></a></div>
 </div>
 </section>
 <section class="directions" id="directions" aria-label="Комьюнити и интеграция Business Russia AI">
@@ -68,29 +79,83 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
 <article class="direction" id="agency" aria-labelledby="agency-title">
 <h2 id="agency-title">Интеграция</h2>
 <p class="lead">Внедряем ИИ в ваш бизнес под ключ: разбираемся в процессе, разрабатываем решение и запускаем его.</p>
-<a class="more" role="link" aria-disabled="true" aria-label="Узнать подробнее об интеграции"><span>Узнать подробнее</span><svg class="external-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M14 4h6v6m0-6-9 9"/></svg></a>
+<a class="more" href="BRA-Integration.html" aria-label="Узнать подробнее об интеграции"><span>Узнать подробнее</span><svg class="external-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M14 4h6v6m0-6-9 9"/></svg></a>
 </article>
 </div>
 </section>
 </main>
 <script>
-const title=document.querySelector('.motion-title');
-const video=title.querySelector('video');
+const hero=document.querySelector('.hero');
+const title=hero.querySelector('.motion-title');
+const video=title.querySelector('.motion-video');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const sync=async()=>{
+const rotationStart=3.44;
+const linkAt=rotationStart+.5;
+let run=0, guard;
+function showLink(animate){
+  hero.removeAttribute('data-cta-pending');
+  hero.toggleAttribute('data-cta-ready',animate);
+}
+function showStill(animate){
+  ++run;
+  clearTimeout(guard);
+  video.pause();
+  title.removeAttribute('data-moving');
+  title.removeAttribute('data-assembling');
+  showLink(animate);
+}
+function update(time){
+  if(time>=2.55) title.setAttribute('data-clear-edges','');
+  if(time>=rotationStart) title.removeAttribute('data-assembling');
+  if(time>=linkAt && hero.hasAttribute('data-cta-pending')){
+    clearTimeout(guard);
+    showLink(true);
+  }
+}
+function observe(id){
+  if(typeof video.requestVideoFrameCallback!=='function')return;
+  const next=(_now,frame)=>{
+    if(id!==run)return;
+    update(frame.mediaTime);
+    if(hero.hasAttribute('data-cta-pending'))video.requestVideoFrameCallback(next);
+  };
+  video.requestVideoFrameCallback(next);
+}
+async function start(){
   if(reduce.matches){
-    video.pause();
-    title.removeAttribute('data-moving');
+    showStill(false);
     return;
   }
+  clearTimeout(guard);
+  const id=++run;
+  hero.removeAttribute('data-cta-ready');
+  hero.setAttribute('data-cta-pending','');
+  title.removeAttribute('data-clear-edges');
+  title.setAttribute('data-moving','');
+  title.setAttribute('data-assembling','');
+  video.src='bra-hero-pearl.mp4';
+  guard=setTimeout(()=>{if(id===run) showStill(true);},9000);
+  observe(id);
   try{
     await video.play();
-    if(!reduce.matches)title.setAttribute('data-moving','');
-  }catch{title.removeAttribute('data-moving');}
-};
-video.addEventListener('error',()=>title.removeAttribute('data-moving'));
-reduce.addEventListener('change',()=>{void sync();});
-void sync();
+  }catch{
+    if(id===run) showStill(true);
+  }
+}
+video.addEventListener('timeupdate',()=>{if(title.hasAttribute('data-moving')) update(video.currentTime);});
+video.addEventListener('ended',async()=>{
+  if(reduce.matches || !title.hasAttribute('data-moving'))return;
+  const id=run;
+  video.currentTime=rotationStart;
+  try{
+    await video.play();
+  }catch{
+    if(id===run) showStill(false);
+  }
+});
+video.addEventListener('error',()=>{if(title.hasAttribute('data-moving')) showStill(true);});
+reduce.addEventListener('change',()=>{void start();});
+void start();
 </script>
 </body>
 </html>
