@@ -1,11 +1,8 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>Интеграция | Business Russia AI</title>
-<meta name="description" content="Внедрение ИИ под ключ: продажи, управление, финансы и рабочее пространство команды.">
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909"><title>Интеграция | Business Russia AI</title>
+<meta name="description" content="Внедрение ИИ под ключ: от продаж и финансов до управления и работы команды.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#090909;--paper:#f5f3ee;--line:#c5c1b6;--g:clamp(22px,6vw,104px);font-family:Arial,Helvetica,sans-serif}
@@ -16,20 +13,27 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .back{justify-self:start;color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:14px}
 .back:hover{text-decoration:underline;text-underline-offset:5px}
 h1{font-family:Arial,Helvetica,sans-serif;font-weight:900;text-transform:uppercase;max-width:20ch;font-size:clamp(32px,6.65vw,112px);letter-spacing:.015em;font-kerning:none;line-height:.98;margin:24px 0}
-h1 span{display:block}
-h1 span+span{margin-top:.22em}
+h1 .statement,h1 .response{display:block}
+h1 .response{font-weight:700;margin-top:.22em}
+h1 .brand{display:block;font:400 clamp(12px,1vw,16px)/1.2 Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;margin-top:1.15em}
 .down{display:grid;place-items:center;justify-self:start;width:44px;height:44px;color:inherit;text-decoration:none;font-size:22px}
 .content{padding:clamp(52px,8vw,130px) var(--g);max-width:1658px}
 h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0}
 h2{font-size:clamp(34px,6vw,84px);line-height:1.04;letter-spacing:-.055em}
-.lead{max-width:47ch;font:clamp(17px,1.8vw,24px)/1.45 Arial,Helvetica,sans-serif;margin:20px 0 0;text-wrap:pretty}
+.lead{font:clamp(16px,1.48vw,23px)/1.45 Arial,Helvetica,sans-serif;margin:20px 0 0;text-wrap:pretty}
+.lead span{display:block}
+@media(min-width:950px){.lead span{white-space:nowrap}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(32px,5vw,70px)}
 .area{min-width:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:clamp(10px,2vw,28px);row-gap:12px;padding:clamp(22px,3.8vw,54px) 0}
 .area:nth-child(odd){border-right:1px solid var(--line);padding-right:clamp(18px,3vw,48px)}
 .area:nth-child(even){padding-left:clamp(18px,3vw,48px)}
 .index{font:400 12px/1.3 Arial,Helvetica,sans-serif;padding-top:.45em;color:#514e47}
 .area h3{font-size:clamp(28px,3.8vw,62px);line-height:1.04;letter-spacing:-.045em;text-wrap:pretty}
-.area p{grid-column:2;font:clamp(16px,1.45vw,21px)/1.45 Arial,Helvetica,sans-serif;margin:0;max-width:36ch;text-wrap:pretty}
+.area-title{color:inherit;text-decoration:none}.area-title:hover{text-decoration:underline;text-underline-offset:.13em}
+.processes{grid-column:2;list-style:none;padding:0;margin:0;font:clamp(16px,1.45vw,21px)/1.4 Arial,Helvetica,sans-serif}
+.processes a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
+.processes a:hover{color:#514e47}
+.case-link{margin-top:24px}
 .example-link{grid-column:2;display:inline-flex;align-items:center;width:fit-content;min-height:44px;color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .example-link:hover,.return:hover{color:#514e47}
 .examples{margin-top:clamp(54px,9vw,132px)}
@@ -45,33 +49,33 @@ h2{font-size:clamp(34px,6vw,84px);line-height:1.04;letter-spacing:-.055em}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.grid .area{border-right:0;padding-inline:0}}
 @media(max-width:360px){h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<main>
-<section class="hero" aria-labelledby="integration-title">
-<a class="back" href="BRA-Minimal.html#directions"><span aria-hidden="true">←</span> На главную</a>
-<h1 id="integration-title"><span>Вы управляете бизнесом.</span><span>Мы внедряем ИИ.</span></h1>
-<a class="down" href="#automation" aria-label="Что уже можно автоматизировать">↓</a>
-</section>
-<section class="content" id="automation" aria-labelledby="automation-title">
-<h2 id="automation-title">Что уже можно автоматизировать</h2>
-<p class="lead">Вам не нужно подбирать инструменты и собирать всё вручную. Мы разбираемся в вашем процессе, настраиваем решение и запускаем его.</p>
-<div class="grid">
-<article class="area"><span class="index" aria-hidden="true">(01)</span><h3>Продажи</h3><p>Собрать заявки в CRM, передать их менеджерам и напомнить о следующем шаге.</p><a class="example-link" href="#sales-examples" aria-label="Посмотреть примеры для продаж">Посмотреть примеры</a></article>
-<article class="area"><span class="index" aria-hidden="true">(02)</span><h3>Управление</h3><p>Превратить итоги встреч в задачи с ответственными и показать, где срываются сроки.</p><a class="example-link" href="#ops-examples" aria-label="Посмотреть примеры для управления">Посмотреть примеры</a></article>
-<article class="area"><span class="index" aria-hidden="true">(03)</span><h3>Финансы</h3><p>Разнести платежи по статьям, сверить выписки и собрать отчёт о движении денег.</p><a class="example-link" href="#finance-examples" aria-label="Посмотреть примеры для финансов">Посмотреть примеры</a></article>
-<article class="area"><span class="index" aria-hidden="true">(04)</span><h3>Рабочее пространство</h3><p>Связать документы, задачи и чаты команды. Настроить доступы и поиск по базе знаний.</p><a class="example-link" href="#workspace-examples" aria-label="Посмотреть примеры для рабочего пространства">Посмотреть примеры</a></article>
-</div>
-<section class="examples" aria-labelledby="examples-title">
-<h2 id="examples-title">Примеры автоматизации</h2>
-<article class="example" id="sales-examples" aria-labelledby="sales-example-title"><h3 id="sales-example-title">Продажи</h3><ul><li>Заявка из формы или чата попадает в CRM, а ответственный менеджер получает уведомление.</li><li>После звонка в карточке сделки появляются краткое резюме и задача на следующий контакт.</li></ul></article>
-<article class="example" id="ops-examples" aria-labelledby="ops-example-title"><h3 id="ops-example-title">Управление</h3><ul><li>После планёрки из записи собирается список задач, ответственных и сроков. Руководитель подтверждает его перед отправкой.</li><li>В конце дня руководитель получает список просроченных задач и причин задержек, которые отметила команда.</li></ul></article>
-<article class="example" id="finance-examples" aria-labelledby="finance-example-title"><h3 id="finance-example-title">Финансы</h3><ul><li>Платежи из выписки распределяются по статьям. Спорные операции уходят на проверку финансисту.</li><li>Из фактических поступлений и списаний собирается отчёт о движении денег.</li></ul></article>
-<article class="example" id="workspace-examples" aria-labelledby="workspace-example-title"><h3 id="workspace-example-title">Рабочее пространство</h3><ul><li>Сотрудник задаёт вопрос в рабочем чате и получает ответ со ссылкой на нужный документ.</li><li>Новичок получает список первых задач и доступы к рабочим сервисам по своей роли.</li></ul></article>
-<a class="return" href="#automation">К направлениям</a>
-</section>
-</section>
-</main>
-</body>
-</html>
+.example p{margin:0;max-width:45ch;font:clamp(17px,1.5vw,22px)/1.5 Arial,Helvetica,sans-serif}
+.example a{color:inherit;text-underline-offset:4px}
+.case-group{margin-top:42px}
+.case-group h2{margin-bottom:20px}
+.cta{margin-top:clamp(48px,8vw,110px);border-top:1px solid var(--line);padding-top:32px}
+.cta p{max-width:45ch;line-height:1.5}
+small.placeholder{font:inherit;color:#514e47}
+#page-title .response{display:grid;width:max-content;max-width:100%;grid-template-columns:max-content max-content;column-gap:.22em}
+.response-main,.response-ai{white-space:nowrap}
+#page-title .brand{grid-column:1/-1;justify-self:end;width:max-content;margin-top:.85em}
+@media(min-width:701px){.response-ai{position:relative}.response-stop{position:absolute;left:100%;top:0}}
+@media(max-width:700px){
+  #page-title .response{grid-template-columns:auto 1fr}
+  .response-main{grid-column:1/-1}
+  .response-ai{grid-area:2/1}
+  #page-title .brand{grid-area:2/2;align-self:end;margin:0}
+}
+</style></head>
+<body><main><section class="hero" aria-labelledby="page-title"><a class="back" href="BRA-Minimal.html#directions"><span aria-hidden="true">←</span> На главную</a><h1 id="page-title"><span class="statement">Вы управляете бизнесом.</span><span class="response"><span class="response-main">— Мы внедряем</span> <span class="response-ai"><span class="response-word">ИИ</span><span class="response-stop">.</span></span> <small class="brand">(Business Russia AI)</small></span></h1><a class="down" href="#automation" aria-label="Что уже можно автоматизировать">↓</a></section><section class="content" id="automation" aria-labelledby="automation-title">
+<h2 id="automation-title">Что уже можно автоматизировать?</h2>
+<p class="lead"><span>Мы разбираемся в вашем процессе, настраиваем решение и запускаем под ключ.</span></p>
+<div class="grid"><article class="area"><span class="index" aria-hidden="true">(01)</span><h3><a class="area-title" href="BRA-Integration-sales.html">Продажи</a></h3><ul class="processes"><li><a href="BRA-Integration-sales.html#crm" data-process="crm">CRM-система</a></li><li><a href="BRA-Integration-sales.html#replies" data-process="replies">Ответы клиентам</a></li><li><a href="BRA-Integration-sales.html#calls" data-process="calls">Разбор звонков</a></li></ul><a class="example-link" href="BRA-Integration-Examples.html#sales" aria-label="Посмотреть примеры: Продажи">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(02)</span><h3><a class="area-title" href="BRA-Integration-marketing.html">Маркетинг</a></h3><ul class="processes"><li><a href="BRA-Integration-marketing.html#analytics" data-process="analytics">Аналитика рекламы</a></li><li><a href="BRA-Integration-marketing.html#content" data-process="content">Подготовка контента</a></li></ul><a class="example-link" href="BRA-Integration-Examples.html#marketing" aria-label="Посмотреть примеры: Маркетинг">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(03)</span><h3><a class="area-title" href="BRA-Integration-finance.html">Финансы</a></h3><ul class="processes"><li><a href="BRA-Integration-finance.html#reconcile" data-process="reconcile">Сверка платежей</a></li><li><a href="BRA-Integration-finance.html#reporting" data-process="reporting">Управленческие отчёты</a></li></ul><a class="example-link" href="BRA-Integration-Examples.html#finance" aria-label="Посмотреть примеры: Финансы">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(04)</span><h3><a class="area-title" href="BRA-Integration-documents.html">Документация</a></h3><ul class="processes"><li><a href="BRA-Integration-documents.html#invoices" data-process="invoices">Счета и акты</a></li><li><a href="BRA-Integration-documents.html#contracts" data-process="contracts">Согласование договоров</a></li></ul><a class="example-link" href="BRA-Integration-Examples.html#documents" aria-label="Посмотреть примеры: Документация">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(05)</span><h3><a class="area-title" href="BRA-Integration-design.html">Дизайн</a></h3><ul class="processes"><li><a href="BRA-Integration-design.html#creative" data-process="creative">Рекламные креативы</a></li><li><a href="BRA-Integration-design.html#catalog" data-process="catalog">Визуалы для карточек товаров</a></li></ul><a class="example-link" href="BRA-Integration-Examples.html#design" aria-label="Посмотреть примеры: Дизайн">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(06)</span><h3><a class="area-title" href="BRA-Integration-ops.html">Управление</a></h3><ul class="processes"><li><a href="BRA-Integration-ops.html#meetings" data-process="meetings">Итоги встреч и задачи</a></li><li><a href="BRA-Integration-ops.html#deadlines" data-process="deadlines">Контроль сроков</a></li></ul><a class="example-link" href="BRA-Integration-Examples.html#ops" aria-label="Посмотреть примеры: Управление">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(07)</span><h3><a class="area-title" href="BRA-Integration-hr.html">Найм и адаптация</a></h3><ul class="processes"><li><a href="BRA-Integration-hr.html#hiring" data-process="hiring">Разбор откликов</a></li><li><a href="BRA-Integration-hr.html#onboarding" data-process="onboarding">Адаптация сотрудников</a></li></ul><a class="example-link" href="BRA-Integration-Examples.html#hr" aria-label="Посмотреть примеры: Найм и адаптация">Посмотреть примеры</a></article>
+<article class="area"><span class="index" aria-hidden="true">(08)</span><h3><a class="area-title" href="BRA-Integration-workspace.html">Рабочее пространство</a></h3><ul class="processes"><li><a href="BRA-Integration-workspace.html#knowledge" data-process="knowledge">Поиск по базе знаний</a></li><li><a href="BRA-Integration-workspace.html#tools" data-process="tools">Связка рабочих сервисов</a></li></ul><a class="example-link" href="BRA-Integration-Examples.html#workspace" aria-label="Посмотреть примеры: Рабочее пространство">Посмотреть примеры</a></article></div>
+<a class="return case-link" href="BRA-Integration-Examples.html">Посмотреть примеры по всем направлениям</a></section></main></body></html>
