@@ -56,6 +56,8 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <script defer id="orb-runtime" src="bra-orb/orb.js"></script>
+<link rel="stylesheet" href="bra-site-dock.css">
+<script defer src="bra-site-dock.js"></script>
 </head>
 <body>
 <main>
@@ -108,10 +110,33 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
     if (event.cancelable && event.touches.length === 1 && root.classList.contains('hero-swipe-lock'))
       event.preventDefault();
   }, {passive:false});
+  let burstPending = false;
   details.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    leaving = true;
-    setLock();
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (burstPending) { event.preventDefault(); return; }
+
+    const unlock = () => {
+      leaving = true;
+      setLock();
+    };
+    if (reduce.matches || orb.dataset.state !== 'docked' ||
+        typeof orb.scatter !== 'function' || !orb.active || !orb.visible || document.hidden) {
+      unlock();
+      return;
+    }
+    orb.scatter();
+    if (!orb.fieldAwake) { unlock(); return; }
+
+    event.preventDefault();
+    burstPending = true;
+    // Leave the native sphere visible while the wave spreads and settles.
+    setTimeout(() => {
+      burstPending = false;
+      unlock();
+      if (location.hash === details.hash) document.getElementById('directions').scrollIntoView();
+      else location.hash = details.hash;
+    }, 940);
   });
   setLock();
 
