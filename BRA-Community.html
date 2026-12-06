@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<style>html,body{background:#000;color-scheme:dark}</style>
 <title>Комьюнити | Business Russia AI</title>
 <meta name="description" content="Комьюнити предпринимателей, которые применяют ИИ в бизнесе и делятся рабочими решениями.">
 <script>
@@ -12,7 +14,7 @@ try {
   sessionStorage.removeItem('bra-community-enter');
   if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.setAttribute('data-bra-sequence','');
-    if (arrived && Date.now()-arrived<5000) document.documentElement.setAttribute('data-bra-arrival','');
+    if (new URLSearchParams(location.search).has('from-orb') || (arrived && Date.now()-arrived<5000)) document.documentElement.setAttribute('data-bra-arrival','');
   }
 } catch {}
 </script>
@@ -34,7 +36,18 @@ html[data-bra-sequence]:not([data-bra-about]) .community-about{visibility:hidden
 .back:hover{text-decoration:underline;text-underline-offset:5px}
 h1,.join h2,.join p{font-family:Arial,Helvetica,sans-serif;font-weight:900;text-transform:uppercase;max-width:20ch;font-size:clamp(32px,6.65vw,112px);letter-spacing:.015em;font-kerning:none;line-height:.98;margin:24px 0;text-wrap:pretty}
 .down{display:grid;place-items:center;justify-self:start;width:44px;height:44px;color:inherit;text-decoration:none;font-size:22px}
+@media (prefers-reduced-motion:no-preference){
+  html[data-bra-intro-reveal] :is(.hero > .back,.hero > .down,main > .bra-sound-toggle:not([hidden])){
+    animation:community-controls-in 500ms cubic-bezier(.22,.7,.25,1);
+  }
+  @keyframes community-controls-in{from{opacity:0}}
+}
 .content{padding:clamp(52px,8vw,130px) var(--g);max-width:1658px;margin:0}
+.community-about .bra-untyped-tail{color:transparent!important;text-shadow:none!important}
+@media (hover:none) and (pointer:coarse) and (max-width:600px), (hover:none) and (pointer:coarse) and (max-height:540px){
+  #practice{padding-top:calc(clamp(52px,8vw,130px) + 18px)}
+  .bra-site-dock[data-practice-dock]:not([data-open]){translate:-50% calc(100% + var(--bra-dock-bottom) + 4px)}
+}
 h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0}
 h2{max-width:22ch;font-size:clamp(34px,5.45vw,84px);line-height:1.04;letter-spacing:-.055em}
 h3{margin:30px 0 16px;font-size:clamp(25px,2.85vw,41px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
@@ -133,7 +146,7 @@ h3{margin:30px 0 16px;font-size:clamp(25px,2.85vw,41px);line-height:1.04;letter-
 @media(max-width:540px){.review-card{flex-basis:82vw;min-height:310px}}
 </style>
 <link rel="stylesheet" href="bra-site-dock.css?v=audio1">
-<script defer src="bra-site-dock.js?v=drone1"></script>
+<script defer src="bra-site-dock.js?v=community-intro3"></script>
 </head>
 <body data-bra-search>
 <script>

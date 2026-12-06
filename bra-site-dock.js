@@ -6,7 +6,17 @@
     document.addEventListener("click",event=>{
       if (event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
       const a=event.target.closest?.("a[href]");if(!a||a.target||a.hasAttribute("download"))return;
-      const href=new URL(a.href);if(href.origin!==location.origin||href.pathname===location.pathname)return;
+      const href=new URL(a.href);
+      if (href.origin!==location.origin) return;
+      if (href.pathname===location.pathname) {
+        const section=href.hash && document.getElementById(href.hash.slice(1));
+        if (!section) return;
+        // A step inside the embedded page must not add another Back step above Home.
+        event.preventDefault();
+        history.replaceState(history.state,'',location.pathname+location.search+href.hash);
+        section.scrollIntoView();
+        return;
+      }
       event.preventDefault();
       if (href.pathname.endsWith("/BRA-Minimal.html")) window.parent.braBackFromCommunity?.();
       else window.top.location.href=href.href;
@@ -247,8 +257,9 @@
   const about=document.querySelector(".community-about[data-bra-type]");
   const sequence=root.hasAttribute("data-bra-sequence");
   const throughOrb=root.hasAttribute("data-bra-arrival");
-  function completeIntro() {
+  function completeIntro(reveal=false) {
     if (!root.hasAttribute("data-bra-sequence")) return;
+    if (reveal && !reduced.matches && !document.hidden) root.setAttribute("data-bra-intro-reveal","");
     root.removeAttribute("data-bra-arrival");
     root.removeAttribute("data-bra-sequence");
     root.removeAttribute("data-bra-about");
@@ -286,7 +297,8 @@
           steps.push({chunk,offset,letter});
         }
       }
-      if (highlight) {
+      // Use a real hidden tail on the small intro, independent of highlight repaint timing.
+      if (highlight && title!==about) {
         const first=chunks[0].node, last=chunks.at(-1).node;
         const range=document.createRange();
         range.setStart(first,0); range.setEnd(last,last.length);
@@ -316,9 +328,9 @@
       pending.delete(state.title);
       observer?.unobserve(state.title);
       if (sequence && state.title===intro && !skip && pending.has(about)) {
-        root.setAttribute("data-bra-about",""); start(about);
+        start(about);
       } else if (state.title===about || (state.title===intro && !pending.has(about))) {
-        clearTimeout(sequenceSafety);completeIntro();
+        clearTimeout(sequenceSafety);completeIntro(!skip);
       }
       if (!pending.size) {
         if (highlight) CSS.highlights.delete('bra-untyped');
@@ -347,6 +359,7 @@
             chunk.prefix.data=chunk.node.data.slice(0,offset);
             chunk.tail.textContent=chunk.node.data.slice(offset);
           }
+          if (sequence && state.title===about && state.index===1) root.setAttribute("data-bra-about","");
           if ((state.title===intro || state.title===about) && letter.trim()) sound?.type();
           const pause=/[.!?]/.test(letter)?48:/[,;:—]/.test(letter)?24:0;
           state.nextAt+=(state.title===intro?34:24)+state.index%5*2+pause;
@@ -454,13 +467,36 @@
       results.hidden=false;
       if (matchMedia('(pointer:coarse)').matches && document.activeElement===input) input.blur();
     });
-    const openDock=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      dock.inert=false;
-      dock.setAttribute('data-open','');
-      typeNext();
-    }));
-    if (root.hasAttribute('data-bra-sequence')) document.addEventListener('bra-intro-complete',openDock,{once:true});
-    else openDock();
+    const practice = document.querySelector('#practice');
+    const phone = matchMedia('(hover:none) and (pointer:coarse) and (max-width:600px), (hover:none) and (pointer:coarse) and (max-height:540px)');
+    let introComplete = false, dockFrame = 0;
+    function updateDock() {
+      dockFrame = 0;
+      const atPractice = Boolean(practice && phone.matches);
+      dock.toggleAttribute('data-practice-dock',atPractice);
+      const shouldOpen = introComplete && (!atPractice || (scrollY > 0 && practice.getBoundingClientRect().top <= innerHeight - 28));
+      if (shouldOpen === dock.hasAttribute('data-open')) return;
+      dock.toggleAttribute('data-open',shouldOpen);
+      dock.inert = !shouldOpen;
+      if (shouldOpen) typeNext();
+      else {
+        if (document.activeElement===input) input.blur();
+        close(false);
+        stopTyping();
+      }
+    }
+    function queueDock() {
+      if (!dockFrame) dockFrame = requestAnimationFrame(updateDock);
+    }
+    const unlockDock = () => { introComplete = true; requestAnimationFrame(queueDock); };
+    if (practice) {
+      phone.addEventListener('change',queueDock);
+      addEventListener('scroll',queueDock,{passive:true});
+      addEventListener('resize',queueDock,{passive:true});
+    }
+    queueDock();
+    if (root.hasAttribute('data-bra-sequence')) document.addEventListener('bra-intro-complete',unlockDock,{once:true});
+    else unlockDock();
   }
 
   // Hierarchical links instead of history, so bookmarks and new tabs work too.
