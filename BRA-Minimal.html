@@ -18,7 +18,7 @@ a,summary{-webkit-tap-highlight-color:transparent}
 h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0}
 h1{font-size:clamp(48px,9vw,154px);letter-spacing:-.072em;line-height:.98;text-wrap:balance}
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:clamp(26px,5vh,56px) auto 0}
-.directions{background:var(--paper);color:var(--ink);padding:clamp(48px,10vw,148px) var(--g)}
+.directions{min-height:100vh;min-height:100lvh;background:var(--paper);color:var(--ink);padding:clamp(48px,10vw,148px) var(--g)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1450px;margin:auto;border-block:1px solid var(--line)}
 .direction{padding:clamp(25px,4vw,62px) 0;scroll-margin:20px}
 .direction:first-child{padding-right:clamp(22px,4vw,62px);border-right:1px solid var(--line)}
@@ -30,44 +30,41 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
 .external-icon{width:17px;height:17px;flex:none}
 @media(max-width:620px){.hero{padding-inline:20px}h1{max-width:8ch;margin:auto}.actions{display:grid;width:min(100%,290px);gap:10px}.grid{grid-template-columns:1fr}.direction:first-child{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.direction:last-child{padding-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-.hero{background:#000}
-@media(max-width:770px){.hero{min-height:100vh;min-height:100lvh}}
-.hero-inner{position:relative}
-.motion-title{position:relative;width:min(87vw,calc(100svh - 180px),640px);min-width:0;max-width:none;aspect-ratio:1;margin:0 auto}
-.motion-still,.motion-video{display:block;width:100%;height:100%;object-fit:contain}
-.motion-video{display:none;position:absolute;inset:0}
-.motion-title::after{content:"";position:absolute;inset:-1px;pointer-events:none;opacity:0;transition:opacity 380ms ease-out;background:radial-gradient(circle closest-side,transparent 68%,rgba(0,0,0,.24) 78%,rgba(0,0,0,.76) 91%,#000 100%)}
-.motion-title[data-assembling]:not([data-clear-edges])::after{opacity:1;transition:none}
-.motion-title::before{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;background:radial-gradient(circle closest-side,transparent 84%,rgba(0,0,0,.7) 94%,#000 100%)}
-
-
-.motion-title[data-moving] .motion-video{display:block}
-.motion-title[data-moving] .motion-still{visibility:hidden}
-.hero .actions{margin-top:clamp(8px,2vh,21px)}
+.hero{
+  --hero-orb-height:100vh;
+  --hero-orb-height:100lvh;
+  --hero-orb-header:min(67svh,550px);
+  height:var(--hero-orb-height);min-height:0;
+  display:block;position:relative;padding:0;isolation:isolate;background:#000
+}
+.hero-orb{display:block;position:absolute;inset:0;--orb-intro-height:var(--hero-orb-height);--orb-header-height:var(--hero-orb-header)}
+.hero-orb-fallback{position:absolute;top:calc(var(--hero-orb-header) / 2);left:50%;transform:translate(-50%,-50%);width:min(76%,calc(var(--hero-orb-header) * .98),495px);height:auto;pointer-events:none}
+.hero-orb[data-state] > .hero-orb-fallback{display:none}
+.hero .actions{position:absolute;z-index:2;inset:auto 0 auto;top:calc(var(--hero-orb-header) / 2 + min(38vw,var(--hero-orb-header) * .49,247.5px) + 10px);margin:0 auto}
 .hero-link{justify-self:center;margin-inline:auto}
 .hero-link:hover{color:#d8d6d0}
+@media (hover:none) and (pointer:coarse){
+  html.hero-swipe-lock{overflow-y:hidden;overscroll-behavior-y:none}
+  .hero{touch-action:pinch-zoom}
+}
 @media(prefers-reduced-motion:no-preference){
-  .hero[data-cta-pending] .hero-link{visibility:hidden;opacity:0}
+  .hero[data-cta-pending] .hero-link:not(:focus-visible){opacity:0;pointer-events:none}
   .hero[data-cta-ready] .hero-link{animation:hero-link-reveal 360ms ease-out both}
   .hero-link:focus-visible{animation:none}
 }
 @keyframes hero-link-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.motion-title[data-moving] .motion-video{display:none}.motion-title[data-moving] .motion-still{visibility:visible}}
 </style>
+<script defer id="orb-runtime" src="bra-orb/orb.js"></script>
 </head>
 <body>
 <main>
 <section class="hero" aria-labelledby="name">
-<div class="hero-inner">
-<h1 id="name" class="motion-title">
-<span class="sr-only">Business Russia AI</span>
-<img class="motion-still" src="bra-motion-still.webp?v=refraction" alt="" width="800" height="800">
-<video class="motion-video" muted playsinline loop preload="none" aria-hidden="true"></video>
-</h1>
+<h1 id="name" class="sr-only">Business Russia AI</h1>
+<business-russia-orb class="hero-orb">
+<img class="hero-orb-fallback" src="bra-orb/assets/orb-poster.webp" alt="" width="1024" height="1024">
+</business-russia-orb>
 <div class="actions"><a class="more hero-link" href="#directions"><span>Узнать подробнее</span></a></div>
-</div>
 </section>
 <section class="directions" id="directions" aria-label="Комьюнити и интеграция Business Russia AI">
 <div class="grid">
@@ -85,77 +82,56 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
 </section>
 </main>
 <script>
-const hero=document.querySelector('.hero');
-const title=hero.querySelector('.motion-title');
-const video=title.querySelector('.motion-video');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const rotationStart=3.44;
-const linkAt=rotationStart+.15;
-let run=0, guard;
-function showLink(animate){
-  hero.removeAttribute('data-cta-pending');
-  hero.toggleAttribute('data-cta-ready',animate);
-}
-function showStill(animate){
-  ++run;
-  clearTimeout(guard);
-  video.pause();
-  title.removeAttribute('data-moving');
-  title.removeAttribute('data-assembling');
-  showLink(animate);
-}
-function update(time){
-  if(time>=2.55) title.setAttribute('data-clear-edges','');
-  if(time>=rotationStart) title.removeAttribute('data-assembling');
-  if(time>=linkAt && hero.hasAttribute('data-cta-pending')){
-    clearTimeout(guard);
-    showLink(true);
+(() => {
+  const hero = document.querySelector('.hero');
+  const orb = hero.querySelector('.hero-orb');
+  const details = hero.querySelector('.hero-link');
+  const root = document.documentElement;
+  const touch = matchMedia('(hover:none) and (pointer:coarse)');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+  let leaving = false, didMove = false;
+
+  function setLock() {
+    const atTop = scrollY <= 1;
+    root.classList.toggle('hero-swipe-lock', touch.matches && atTop && !location.hash && !leaving);
   }
-}
-function observe(id){
-  if(typeof video.requestVideoFrameCallback!=='function')return;
-  const next=(_now,frame)=>{
-    if(id!==run)return;
-    update(frame.mediaTime);
-    if(hero.hasAttribute('data-cta-pending'))video.requestVideoFrameCallback(next);
-  };
-  video.requestVideoFrameCallback(next);
-}
-async function start(){
-  if(reduce.matches){
-    showStill(false);
-    return;
+  window.addEventListener('hashchange', () => { leaving = false; setLock(); });
+  window.addEventListener('pageshow', () => { leaving = false; setLock(); });
+  touch.addEventListener('change', setLock);
+  window.addEventListener('scroll', () => {
+    if (didMove && scrollY <= 1 && !location.hash) leaving = false;
+    didMove = scrollY > 1;
+    setLock();
+  }, {passive:true});
+  // Also cover Safari configurations where touch-action alone is insufficient.
+  hero.addEventListener('touchmove', event => {
+    if (event.cancelable && event.touches.length === 1 && root.classList.contains('hero-swipe-lock'))
+      event.preventDefault();
+  }, {passive:false});
+  details.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    leaving = true;
+    setLock();
+  });
+  setLock();
+
+  if (!reduce.matches) {
+    let revealed = false;
+    hero.setAttribute('data-cta-pending', '');
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      clearTimeout(safety);
+      hero.removeAttribute('data-cta-pending');
+      hero.setAttribute('data-cta-ready', '');
+    };
+    const safety = setTimeout(reveal, 12000);
+    orb.addEventListener('orb-ready', () => setTimeout(reveal, 150), {once:true});
+    details.addEventListener('focus', reveal, {once:true});
+    const runtime = document.querySelector('#orb-runtime');
+    runtime.addEventListener('error', reveal, {once:true});
   }
-  clearTimeout(guard);
-  const id=++run;
-  hero.removeAttribute('data-cta-ready');
-  hero.setAttribute('data-cta-pending','');
-  title.removeAttribute('data-clear-edges');
-  title.setAttribute('data-moving','');
-  title.setAttribute('data-assembling','');
-  video.src='bra-hero-pearl.mp4';
-  guard=setTimeout(()=>{if(id===run) showStill(true);},9000);
-  observe(id);
-  try{
-    await video.play();
-  }catch{
-    if(id===run) showStill(true);
-  }
-}
-video.addEventListener('timeupdate',()=>{if(title.hasAttribute('data-moving')) update(video.currentTime);});
-video.addEventListener('ended',async()=>{
-  if(reduce.matches || !title.hasAttribute('data-moving'))return;
-  const id=run;
-  video.currentTime=rotationStart;
-  try{
-    await video.play();
-  }catch{
-    if(id===run) showStill(false);
-  }
-});
-video.addEventListener('error',()=>{if(title.hasAttribute('data-moving')) showStill(true);});
-reduce.addEventListener('change',()=>{void start();});
-void start();
+})();
 </script>
 </body>
 </html>
