@@ -65,15 +65,33 @@
     if (!deleting && charIndex === chars.length) { deleting = true; timer = setTimeout(typeNext,1900); }
     else timer = setTimeout(typeNext,deleting ? 24 : 47);
   }
-  function activation(force) {
-    const visible = force || !directions || directions.getBoundingClientRect().top <= Math.max(12,innerHeight * .06);
-    const changed = visible !== dock.hasAttribute('data-open');
-    if (!changed) return;
-    dock.inert = !visible;
-    dock.toggleAttribute('data-open',visible);
-    if (!visible) { input.blur(); results.hidden = true; stopTyping(); }
-    else typeNext();
+  const heroOrb = directions && document.querySelector('.hero-orb');
+  function revealDock() {
+    if (dock.hasAttribute('data-open')) return;
+    dock.inert = false;
+    dock.setAttribute('data-open','');
+    typeNext();
   }
+  if (heroOrb) {
+    heroOrb.addEventListener('orb-rise',revealDock,{once:true});
+    heroOrb.addEventListener('orb-ready',revealDock,{once:true});
+    // The CTA publishes its fallback state if the orb can't animate.
+    const hero = heroOrb.closest('.hero');
+    const onFallback = new MutationObserver(() => {
+      if (hero.hasAttribute('data-cta-ready')) revealDock();
+      if (dock.hasAttribute('data-open')) onFallback.disconnect();
+    });
+    onFallback.observe(hero,{attributes:true,attributeFilter:['data-cta-ready']});
+  }
+  function activation() {
+    if (!directions || !heroOrb || reduced.matches ||
+        location.hash === '#directions' || heroOrb.hasAttribute('data-rising') ||
+        heroOrb.dataset.state === 'docked' ||
+        directions.getBoundingClientRect().top <= Math.max(12,innerHeight * .06)) {
+      revealDock();
+    }
+  }
+  reduced.addEventListener('change',activation);
   function keyboardPosition() {
     const view = window.visualViewport;
     if (!view) return;
@@ -138,7 +156,7 @@
     document.body.append(miniNav);
   }
   const update = () => {
-    activation(false);
+    activation();
     if (miniNav) {
       const shown = !originalBack || originalBack.getBoundingClientRect().bottom < 12;
       miniNav.inert=!shown;

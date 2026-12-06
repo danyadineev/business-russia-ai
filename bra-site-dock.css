@@ -1,14 +1,15 @@
 /* Shared bottom search and contextual back navigation for the BRA site. */
+:root{--bra-dock-bottom:max(14px,env(safe-area-inset-bottom));--bra-prompt-height:60px}
 .bra-site-dock,.bra-site-nav{color-scheme:dark;font:400 16px/1.35 Arial,Helvetica,sans-serif;color:#f5f3ee}
 .bra-site-dock *,.bra-site-nav *{box-sizing:border-box}
 .bra-site-dock{
-  position:fixed;z-index:90;left:50%;bottom:calc(var(--bra-keyboard,0px) + max(14px,env(safe-area-inset-bottom)));
+  position:fixed;z-index:90;left:50%;bottom:calc(var(--bra-keyboard,0px) + var(--bra-dock-bottom));
   width:min(660px,calc(100% - 32px));translate:-50% 24px;opacity:0;visibility:hidden;pointer-events:none;
   transition:opacity .28s ease,translate .38s cubic-bezier(.22,.7,.25,1),visibility .38s
 }
 .bra-site-dock[data-open]{translate:-50% 0;opacity:1;visibility:visible;pointer-events:auto}
 .bra-site-prompt{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;padding:7px;
-  min-height:60px;border:1px solid #6f6b63;border-radius:16px;background:#141413;box-shadow:0 12px 32px #0006}
+  min-height:var(--bra-prompt-height);border:1px solid #6f6b63;border-radius:16px;background:#141413;box-shadow:0 12px 32px #0006}
 .bra-site-prompt:focus-within{border-color:#d6d1c5}
 .bra-site-prompt input{display:block;width:100%;min-width:0;margin:0;padding:0 8px;min-height:44px;
   border:0;background:transparent;color:#f5f3ee;font:inherit;outline:0}

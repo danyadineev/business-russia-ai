@@ -2,7 +2,7 @@
 (()=>{
 "use strict";
 const INLINE_MEDIA={};
-const ORB_CSS=":host{display:block;position:relative;isolation:isolate;color-scheme:dark;background:#000;color:#efefed;--orb-intro-height:100vh;--orb-intro-height:100dvh;--orb-header-height:clamp(210px,42svh,380px)}\n:host([hidden]){display:none}\n*,*::before,*::after{box-sizing:border-box}\n.stage{position:relative;width:100%;height:var(--orb-intro-height);overflow:hidden;background:#000;isolation:isolate;opacity:1;transition:opacity 240ms cubic-bezier(.42,0,.58,1)}\n:host([data-restarting]) .stage{opacity:0}\n.end-measure{position:absolute;width:0;height:var(--orb-header-height);visibility:hidden;pointer-events:none}\n.orb{position:absolute;left:50%;top:50%;width:min(90%,82svh,770px);aspect-ratio:1;transform:translate(-50%,-50%);transform-origin:center;pointer-events:none}\n.incoming,.media-layer{position:absolute;inset:0;pointer-events:none;opacity:0}\n.incoming{mix-blend-mode:screen}\n.incoming.ready .media-layer{opacity:1}\n.shell.aperture{\n  --shell-alpha:0;--title-alpha:0;\n  --shell-mask:radial-gradient(circle closest-side at center,rgba(0,0,0,var(--title-alpha)) 46%,rgba(0,0,0,var(--shell-alpha)) 79%);\n  -webkit-mask-image:var(--shell-mask);mask-image:var(--shell-mask);\n}\n.shell.aperture.revealed{-webkit-mask-image:none;mask-image:none}\n.orb img,.orb video{position:absolute;display:block;margin:0;padding:0;object-fit:contain;max-width:none;max-height:none;inset:0;width:100%;height:100%}\n.film{object-fit:fill;opacity:0;transition:opacity 360ms cubic-bezier(.42,0,.58,1)}\n.skin{\n  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;\n  /* The unwarped core retains the original video samples of the wordmark. */\n  --sides:linear-gradient(to right,#000 29%,transparent 32%,transparent 68%,#000 71%);\n  --caps:linear-gradient(to bottom,#000 37.5%,transparent 40.3%,transparent 59.7%,#000 62.5%);\n  -webkit-mask-image:var(--sides),var(--caps);mask-image:var(--sides),var(--caps);\n}\n/* Both particle passes cover the stage in front of the square media texture. */\n.dust,.flow{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}\n.skin[hidden],.dust[hidden]{display:none}\n.scatter{position:absolute;left:50%;transform:translate(-50%,-50%);aspect-ratio:1;border:0;padding:0;border-radius:50%;background:transparent;appearance:none;cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}\n.scatter:disabled{visibility:hidden}\n.scatter:focus-visible{outline:1px dashed #93b0bf;outline-offset:4px}\n.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n@media(max-height:500px){:host{--orb-header-height:clamp(132px,41svh,205px)}}\n@media(prefers-reduced-motion:reduce){.stage,.film{transition:none}}\n";
+const ORB_CSS=":host{display:block;position:relative;isolation:isolate;color-scheme:dark;background:#000;color:#efefed;--orb-intro-height:100vh;--orb-intro-height:100dvh;--orb-header-height:clamp(210px,42svh,380px)}\n:host([hidden]){display:none}\n*,*::before,*::after{box-sizing:border-box}\n.stage{position:relative;width:100%;height:var(--orb-intro-height);overflow:hidden;background:#000;isolation:isolate;opacity:1;transition:opacity 240ms cubic-bezier(.42,0,.58,1)}\n:host([data-restarting]) .stage{opacity:0}\n.end-measure{position:absolute;width:var(--orb-side-limit,0px);height:var(--orb-header-height);visibility:hidden;pointer-events:none}\n.orb{position:absolute;left:50%;top:50%;width:min(90%,82svh,770px);aspect-ratio:1;transform:translate(-50%,-50%);transform-origin:center;pointer-events:none}\n.incoming,.media-layer{position:absolute;inset:0;pointer-events:none;opacity:0}\n.incoming{mix-blend-mode:screen}\n.incoming.ready .media-layer{opacity:1}\n.shell.aperture{\n  --shell-alpha:0;--title-alpha:0;\n  --shell-mask:radial-gradient(circle closest-side at center,rgba(0,0,0,var(--title-alpha)) 46%,rgba(0,0,0,var(--shell-alpha)) 79%);\n  -webkit-mask-image:var(--shell-mask);mask-image:var(--shell-mask);\n}\n.shell.aperture.revealed{-webkit-mask-image:none;mask-image:none}\n.orb img,.orb video{position:absolute;display:block;margin:0;padding:0;object-fit:contain;max-width:none;max-height:none;inset:0;width:100%;height:100%}\n.film{object-fit:fill;opacity:0;transition:opacity 360ms cubic-bezier(.42,0,.58,1)}\n.skin{\n  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;\n  /* The unwarped core retains the original video samples of the wordmark. */\n  --sides:linear-gradient(to right,#000 29%,transparent 32%,transparent 68%,#000 71%);\n  --caps:linear-gradient(to bottom,#000 37.5%,transparent 40.3%,transparent 59.7%,#000 62.5%);\n  -webkit-mask-image:var(--sides),var(--caps);mask-image:var(--sides),var(--caps);\n}\n/* Both particle passes cover the stage in front of the square media texture. */\n.dust,.flow{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}\n.skin[hidden],.dust[hidden]{display:none}\n.scatter{position:absolute;left:50%;transform:translate(-50%,-50%);aspect-ratio:1;border:0;padding:0;border-radius:50%;background:transparent;appearance:none;cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}\n.scatter:disabled{visibility:hidden}\n.scatter:focus-visible{outline:1px dashed #93b0bf;outline-offset:4px}\n.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n@media(max-height:500px){:host{--orb-header-height:clamp(132px,41svh,205px)}}\n@media(prefers-reduced-motion:reduce){.stage,.film{transition:none}}\n";
 // Resting positions and harmonic coefficients shared by intro and interaction.
 function buildParticleShell(divisions, orientations = 16) {
   const phi = (1 + Math.sqrt(5)) / 2;
@@ -1143,9 +1143,10 @@ class BusinessRussiaOrb extends HTMLElement {
     } else { stage.style.width=''; stage.style.marginLeft=''; }
     this.width=stage.clientWidth;
     this.startH=stage.clientHeight || window.innerHeight;
-    this.endH = Math.min(this.startH, this.small.getBoundingClientRect().height || 280);
+    const target=this.small.getBoundingClientRect();
+    this.endH = Math.min(this.startH, target.height || 280);
     this.startSide = Math.min(this.width*.94, this.startH*.87, 790);
-    this.endSide = Math.min(this.width*.76, this.endH*.98, 495);
+    this.endSide = Math.min(this.width*.76, this.endH*.98, target.width || 495, 495);
     this.el.imprint.style.width=this.el.shell.style.width=this.startSide+'px';
   }
   mediaReady() {
@@ -1223,6 +1224,7 @@ class BusinessRussiaOrb extends HTMLElement {
       this.el.film.style.opacity='0';
       try { this.el.film.currentTime=0; } catch {}
       this.elapsed=0; this.filmRequested=false; this.last=null;
+      this.removeAttribute('data-rising');
       this.dataset.state='intro'; this.layout(); this.visibility();
       this.removeAttribute('data-restarting');
     };
@@ -1265,6 +1267,10 @@ class BusinessRussiaOrb extends HTMLElement {
     const shellReveal=smooth((p-.115)/.43);
     const titleReveal=smooth((p-.285)/.335);
     const dock=smooth((p-.58)/.42);
+    if (dock>0 && !this.hasAttribute('data-rising')) {
+      this.setAttribute('data-rising','');
+      this.dispatchEvent(new Event('orb-rise',{bubbles:true}));
+    }
     const height=this.startH+(this.endH-this.startH)*dock;
     const zoom=(this.endSide/this.startSide)**dock;
     const transform='translate(-50%,-50%) scale('+zoom+')';

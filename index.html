@@ -37,6 +37,17 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
   height:var(--hero-orb-height);min-height:0;
   display:block;position:relative;padding:0;isolation:isolate;background:#000
 }
+@media(max-height:420px){.hero{--hero-orb-header:min(58svh,200px)}}
+@media (max-width:620px) and (orientation:portrait){
+  /* The end position is halfway from the top of the page to the search field (without results). */
+  .hero{
+    --hero-orb-header:calc(100dvh - var(--bra-prompt-height,60px) - var(--bra-dock-bottom,max(14px,env(safe-area-inset-bottom))));
+    --hero-orb-side:min(76vw,max(1px,calc(var(--hero-orb-header) - 132px)),495px)
+  }
+  .hero .hero-orb{--orb-side-limit:var(--hero-orb-side)}
+  .hero .hero-orb-fallback{width:var(--hero-orb-side)}
+  .hero .actions{top:calc((var(--hero-orb-header) + var(--hero-orb-side)) / 2 + 10px)}
+}
 .hero-orb{display:block;position:absolute;inset:0;--orb-intro-height:var(--hero-orb-height);--orb-header-height:var(--hero-orb-header)}
 .hero-orb-fallback{position:absolute;top:calc(var(--hero-orb-header) / 2);left:50%;transform:translate(-50%,-50%);width:min(76%,calc(var(--hero-orb-header) * .98),495px);height:auto;pointer-events:none}
 .hero-orb[data-state] > .hero-orb-fallback{display:none}
@@ -55,9 +66,9 @@ h2{font-size:clamp(40px,6.1vw,94px);line-height:1;letter-spacing:-.065em}
 @keyframes hero-link-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
-<script defer id="orb-runtime" src="bra-orb/orb.js"></script>
-<link rel="stylesheet" href="bra-site-dock.css">
-<script defer src="bra-site-dock.js"></script>
+<script defer id="orb-runtime" src="bra-orb/orb.js?v=center1"></script>
+<link rel="stylesheet" href="bra-site-dock.css?v=center1">
+<script defer src="bra-site-dock.js?v=rise1"></script>
 </head>
 <body>
 <main>
