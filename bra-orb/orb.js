@@ -228,7 +228,7 @@ function createMembrane() {
   }
 
   let tx=0,ty=0,cx=0,cy=0,dragX=0,dragY=0,pressure=0,pressureV=0;
-  let held=false,alive=false,waveAge=Infinity,chirality=-1,displacement=0;
+  let held=false,alive=false,waveAge=Infinity,chirality=-1,displacement=0,waveStrength=1;
 
   function move(x,y) {
     if(!Number.isFinite(x)||!Number.isFinite(y))return;
@@ -238,7 +238,18 @@ function createMembrane() {
     if(held)alive=true;
   }
   function leave() {held=false;}
-  function burst(){waveAge=0;chirality*=-1;alive=true;}
+  function burst(strength=1, immediate=false){
+    waveAge=0;waveStrength=strength;chirality*=-1;alive=true;
+    if(immediate) {
+      // Give the rim a small head start; keep the rest of the wave at touch speed.
+      for(let i=0;i<count;i++){
+        const d=cos[i]*Math.cos(.45)+sin[i]*Math.sin(.45);
+        const edge=Math.exp(-2.9*(1-d))-.21;
+        normals[i]+=.010*strength*edge;
+        radialSpeed[i]+=.16*strength*edge;
+      }
+    }
+  }
   function clear(){
     for(const a of [normals,shear,radialSpeed,shearSpeed,dxMap,dyMap])a.fill(0);
     pressure=pressureV=dragX=dragY=displacement=0;
@@ -257,7 +268,7 @@ function createMembrane() {
     const dirX=cx/(distance||1),dirY=cy/(distance||1);
     const rim=smooth((distance-.065)/.30);
     const tangent=dragY*dirX-dragX*dirY;
-    const wave=waveAge<.71 ? Math.sin(Math.PI*waveAge/.71)**2 : 0;
+    const wave=waveAge<.71 ? Math.sin(Math.PI*waveAge/.71)**2*waveStrength : 0;
     const front=.45+chirality*waveAge*5.2;
     const wx=wave?Math.cos(front):0, wy=wave?Math.sin(front):0;
     for(let i=0;i<count;i++){
@@ -298,7 +309,7 @@ function createMembrane() {
     return energy;
   }
 
-  function bake() {
+  function bake(presentation) {
     displacement=0;
     for(let j=0;j<grid;j++)for(let i=0;i<grid;i++){
       const k=j*grid+i;
@@ -313,12 +324,12 @@ function createMembrane() {
       const x=gain[k]*(nx[k]*radial-ny[k]*tangential)+patch*(.20*ex+.020*dragX);
       const y=gain[k]*(ny[k]*radial+nx[k]*tangential)+patch*(.20*ey+.020*dragY);
       const length=Math.hypot(x,y);
-      const cap=Math.min(1,.083/(length||1));
+      const cap=Math.min(1,.083/(length||1))*presentation;
       displacement=Math.max(displacement,length*cap);
       dxMap[k]=x*cap;dyMap[k]=y*cap;
     }
   }
-  function step(dt) {
+  function step(dt,presentation=1) {
     if(!alive)return false;
     const seconds=Math.min(.07,Math.max(1/300,dt||1/60)),steps=Math.ceil(seconds*150);
     let energy=0;
@@ -326,7 +337,7 @@ function createMembrane() {
     if(!held && waveAge>.71 && energy<.00015 && Math.abs(pressure)+.05*Math.abs(pressureV)<.001){
       clear();return false;
     }
-    bake();return true;
+    bake(presentation);return true;
   }
   function offset(x,y,out) {
     if(!alive||Math.abs(x)>=half||Math.abs(y)>=half||(Math.abs(x)<=.175 && Math.abs(y)<=.092)){
@@ -696,7 +707,7 @@ function createShellInteraction(canvas,membrane) {
   const maxSegments = 12;
   let particles = [], atlas, lastPointer = null, segments = [], active = false;
   let elapsed = 0;
-  let waveAge = Infinity, waveDirection = -1;
+  let waveAge = Infinity, waveDirection = -1, waveStrength=1;
   const waveEnd = .48;
   const fieldSample=new Float32Array(2);
   function ease(t) {
@@ -780,9 +791,9 @@ function createShellInteraction(canvas,membrane) {
   }
   function leave() { lastPointer=null; }
   // The host calls this only on an explicit activation, independently of hover.
-  function burst() {
+  function burst(strength=1) {
     if(!context)return;
-    waveAge=0;
+    waveAge=0;waveStrength=strength;
     waveDirection*=-1;
   }
 
@@ -884,7 +895,7 @@ function createShellInteraction(canvas,membrane) {
       const delay=.014+.285*Math.max(0,Math.min(1,latitude));
       const duration=.166;
       if(end<=delay || start>=delay+duration)continue;
-      const packet=ease((end-delay)/duration)-ease((start-delay)/duration);
+      const packet=(ease((end-delay)/duration)-ease((start-delay)/duration))*waveStrength;
       const energy=packet*(.63+.69*p.seed);
       // Tangential roll around an oblique axis, plus a lift through depth.
       // The irregular spacing of the fronts leaves translucent gaps in flight.
@@ -926,7 +937,7 @@ function createShellInteraction(canvas,membrane) {
   }
 
   function frame(dt,phase,side,dpr,width=canvas.clientWidth||side,height=canvas.clientHeight||side,
-    centerX=width/2,centerY=height/2) {
+    centerX=width/2,centerY=height/2,presentation=1) {
     if(!context || !(side>0) || (!active && !segments.length && waveAge>=waveEnd)) return false;
     if(!(width>0 && height>0))return false;
     ensureShell(side);
@@ -968,7 +979,7 @@ function createShellInteraction(canvas,membrane) {
       // lettering keeps its original luminosity when swept at the front pole.
       const textDistance=(p.screenX/.188)**4+(p.screenY/.103)**4;
       const protection=Math.min(1,Math.max(0,(textDistance-.5)*1.25));
-      const shade=Math.min(.81,radius*7.4)*protection*(1-.18*wholeShell);
+      const shade=Math.min(.81,radius*7.4)*protection*(1-.18*wholeShell)*presentation;
       if(shade>.005) {
         const w=Math.max(3,side*(.014+.008*p.home.rim));
         context.globalAlpha=shade;
@@ -978,8 +989,8 @@ function createShellInteraction(canvas,membrane) {
     // Second pass keeps evacuated patches behind all flying beads.
     for(const p of particles) {
       if(!p.awake)continue;
-      const projection=1/(1-(.105/.39)*(p.az+p.oz));
-      let u=(p.ax+p.ox)*projection,v=(p.ay+p.oy)*projection;
+      const projection=1/(1-(.105/.39)*(p.az+p.oz*presentation));
+      let u=(p.ax+p.ox*presentation)*projection,v=(p.ay+p.oy*presentation)*projection;
       if(membrane) {
         membrane.offset(u,v,fieldSample);u+=fieldSample[0];v+=fieldSample[1];
       }
@@ -993,13 +1004,13 @@ function createShellInteraction(canvas,membrane) {
       const pad=size+side*.025*p.velocity;
       if(x+centerX < -pad || y+centerY < -pad || x+centerX > width+pad || y+centerY > height+pad)continue;
       const intensity=Math.min(.91,light*(.34+.42*fast+.24*p.home.brightness))*
-        (1-wholeShell*(.12+.48*nearText));
+        (1-wholeShell*(.12+.48*nearText))*presentation;
       if(intensity<.002)continue;
       const trail=ease((fast-.055)/.20)*ease((p.seed+.56*(1-wholeShell)-.44)/.16);
       if(trail>.002) {
         // A brief, soft exposure of the bead's own trajectory; no connecting
         // lines are drawn between particles.
-        const tailX=p.vx*side*.021*projection,tailY=p.vy*side*.021*projection;
+        const tailX=p.vx*side*.021*projection*presentation,tailY=p.vy*side*.021*projection*presentation;
         context.globalAlpha=intensity*.26*fast*trail;
         context.drawImage(atlas,n*tile,0,tile,tile,x-tailX-size*.46,y-tailY-size*.46,size*.92,size*.92);
         context.globalAlpha=intensity*.43*fast*trail;
@@ -1045,10 +1056,14 @@ class BusinessRussiaOrb extends HTMLElement {
     this.interaction = createShellInteraction(this.el.flow,this.membrane);
     this.brush = {x:0,y:0,targetX:0,targetY:0,inside:false,strength:0};
     this.el.scatter.addEventListener('pointerdown', event => {
-      if (event.isPrimary && event.button===0) this.tap={id:event.pointerId,x:event.clientX,y:event.clientY};
+      if (event.isPrimary && event.button===0) {
+        this.tap={id:event.pointerId,x:event.clientX,y:event.clientY};
+        this.dispatchEvent(new CustomEvent('orb-engaged',{bubbles:true,detail:{pointerId:event.pointerId,pointerType:event.pointerType}}));
+      }
     });
     this.el.scatter.addEventListener('click', event => {
-      if (!event.detail || this.tap) this.scatter();
+      if (!this.exitMotion && !this.exitFrozen && (!event.detail || this.tap) && this.scatter() && !event.detail)
+        this.dispatchEvent(new Event('orb-engaged',{bubbles:true}));
       this.tap=null;
     });
     for (const type of ['pointermove','pointerdown']) {
@@ -1102,7 +1117,11 @@ class BusinessRussiaOrb extends HTMLElement {
     this.resize = new ResizeObserver(() => { this.refreshMetrics(); this.layout(); });
     this.resize.observe(this.el.stage); this.resize.observe(this.small); this.resize.observe(this);
     if (this.hasAttribute('full-bleed')) this.resize.observe(document.documentElement);
-    this.view = new IntersectionObserver(entries => {this.visible = entries[0].isIntersecting; this.visibility();});
+    this.view = new IntersectionObserver(([entry]) => {
+      this.visible = entry.isIntersecting;
+      if (entry.intersectionRatio < .01) this.exitFrozen = false;
+      this.visibility();
+    }, {threshold:[0,.01]});
     this.view.observe(this.el.stage);
     this.mq.addEventListener('change', this.onMotionChange);
     document.addEventListener('visibilitychange', this.onVisibility);
@@ -1155,27 +1174,104 @@ class BusinessRussiaOrb extends HTMLElement {
     this.el.incoming.classList.add('ready');
     this.layout();
   }
-  scatter() {
-    if (!this.active || !this.visible || document.hidden || this.el.scatter.disabled) return;
-    this.membrane.burst();
-    this.interaction.burst();
+  scatter(strength=1, immediate=false) {
+    if (!this.active || !this.visible || document.hidden || this.el.scatter.disabled) return false;
+    this.membrane.burst(strength, immediate);
+    this.interaction.burst(strength);
     this.fieldAwake=true;
     this.requestFrame();
+    return true;
+  }
+  playExit() {
+    if (!this.active || !this.visible || this.paused || this.mq.matches || document.hidden)
+      return Promise.resolve(false);
+    if (this.exitMotion) return this.exitMotion.promise;
+    this.exitFrozen=false;
+    this.clearInteraction();
+    let resolve;
+    const promise=new Promise(done=>{resolve=done;});
+    this.exitMotion={promise,resolve,started:false,time:0,phase:0,recovery:0};
+    this.syncFilm();
+    if (!this.scatter(.83,true)) {
+      this.finishExit(false);
+      return promise;
+    }
+    this.dispatchEvent(new Event("orb-exit-start",{bubbles:true}));
+    return promise;
+  }
+  finishExit(settled) {
+    const exit=this.exitMotion;
+    if (!exit) return;
+    this.exitMotion=null;
+    this.exitFrozen=settled;
+    if (settled) this.syncFilm();
+    else if (exit.started) this.restoreExitLayers();
+    exit.resolve(settled);
+  }
+  restoreExitLayers() {
+    this.el.shell.style.removeProperty("opacity");
+    this.intro.clear();
+    this.el.dust.hidden=true;
+    this.layout();
+  }
+  resumeAfterExit() {
+    this.exitFrozen=false;
+    this.restoreExitLayers();
+    this.syncFilm();
+    if(this.elapsed<this.duration)this.visibility();
+    this.dispatchEvent(new Event("orb-audio-return",{bubbles:true}));
+  }
+  drawExit(delta) {
+    const exit=this.exitMotion, e=this.el;
+    if (!exit.started) {
+      exit.started=true;
+      const film=e.film;
+      exit.phase=this.surfaceSource()===film ? film.currentTime*Math.PI*2/4.8 : 0;
+      film.pause();
+      e.scatter.disabled=true;
+      this.dispatchEvent(new Event("orb-flight-start",{bubbles:true}));
+    }
+    exit.time+=delta;
+    const p=clamp(exit.time/1480);
+    this.dispatchEvent(new CustomEvent("orb-flight-progress",{detail:p}));
+    const keep=1-smooth(p/.28);
+    e.shell.style.opacity=String(keep);
+    e.imprint.style.opacity=this.ready?"0":String(keep);
+    e.dust.hidden=false;
+    e.dust.style.opacity="1";
+    this.intro.draw(1-p,this.width/2,this.centerY,this.orbSide,this.width,this.startH,window.devicePixelRatio,
+      exit.phase,undefined,undefined,keep);
+    if (p===1) {
+      e.dust.hidden=true;
+      this.finishExit(true);
+    }
   }
   syncFilm() {
     const film = this.el.film;
-    if (!this.active || document.hidden || !this.visible || this.paused || !this.filmRequested) {
+    if (!this.active || document.hidden || !this.visible || this.paused || this.exitFrozen || !this.filmRequested) {
       film.pause(); return;
     }
     if (!film.error && film.paused) film.play()?.catch(() => {});
   }
   trackPointer(event) {
-    if (!event.isPrimary || !this.active || !this.visible || this.paused || this.mq.matches || document.hidden) return;
+    if (!event.isPrimary || !this.active || !this.visible || this.paused || this.exitMotion || this.exitFrozen || this.mq.matches || document.hidden) return;
     if (this.tap?.id===event.pointerId && Math.hypot(event.clientX-this.tap.x,event.clientY-this.tap.y)>9) this.tap=null;
     if (this.hasAttribute('data-restarting')) { this.releasePointer(); return; }
     if (event.type==='pointerdown' && this.el.film.paused) this.syncFilm();
     this.pointerClientX=event.clientX; this.pointerClientY=event.clientY;
     this.placePointer();
+    if (event.type==="pointermove" && event.pointerType==="mouse" && this.hasAttribute("data-mouse-mode")) {
+      const {targetX:x,targetY:y}=this.brush;
+      if(!this.el.scatter.disabled && x*x+y*y<.46*.46) {
+        this.mouseOver=true;
+        this.dispatchEvent(new CustomEvent("orb-mouse-motion",{detail:{x,y}}));
+      } else this.endMouseHover();
+    }
+  }
+  endMouseHover() {
+    if(!this.mouseOver)return;
+    this.mouseOver=false;
+    this.dispatchEvent(new Event("orb-mouse-leave"));
   }
   placePointer() {
     const box=this.el.shell.getBoundingClientRect();
@@ -1192,6 +1288,7 @@ class BusinessRussiaOrb extends HTMLElement {
     } else this.interaction.leave();
   }
   releasePointer() {
+    this.endMouseHover();
     if (!this.brush.inside) return;
     this.brush.inside=false;
     this.membrane.leave();
@@ -1200,13 +1297,15 @@ class BusinessRussiaOrb extends HTMLElement {
     this.requestFrame();
   }
   clearInteraction() {
+    this.endMouseHover();
     this.brush.inside=false; this.brush.strength=0; this.fieldAwake=false; this.tap=null;
     this.membrane.clear();
     this.surface.clear();
     this.interaction.clear();
+    this.finishExit(false);
   }
   requestFrame() {
-    if (!this.raf && this.active && this.visible && !document.hidden)
+    if (!this.raf && this.active && this.visible && !document.hidden && !this.hasAttribute("data-await-start"))
       this.raf=requestAnimationFrame(t=>this.tick(t));
   }
   visibility() {
@@ -1214,7 +1313,7 @@ class BusinessRussiaOrb extends HTMLElement {
     cancelAnimationFrame(this.raf); this.raf = 0; this.last = null;
     if (!this.visible || document.hidden || this.paused || this.mq.matches) this.clearInteraction();
     this.syncFilm();
-    if (this.elapsed<this.duration || this.fieldAwake) this.requestFrame();
+    if (this.elapsed<this.duration || this.fieldAwake || this.exitMotion) this.requestFrame();
   }
   replay() {
     if (!this.active || this.mq.matches || this.hasAttribute('data-restarting')) return;
@@ -1238,8 +1337,12 @@ class BusinessRussiaOrb extends HTMLElement {
     const delta=this.last===null?0:Math.max(0,Math.min(64,t-this.last));
     this.last=t;
     const animatingField=this.fieldAwake && !this.paused && !this.mq.matches;
-    const deforming=animatingField && this.membrane.step(delta/1000);
-    if (this.elapsed<this.duration) {
+    const recovering=this.exitMotion && !this.exitMotion.started;
+    // Keep the first wave at touch speed. Rejoin the resting frame smoothly
+    // instead of waiting for sub-pixel physics to run all the way to zero.
+    const presentation=recovering ? 1-smooth(((this.exitMotion.recovery+=delta)-480)/520) : 1;
+    const deforming=animatingField && this.membrane.step(delta/1000,presentation);
+    if (this.elapsed<this.duration && !this.exitMotion) {
       const follow=1-Math.exp(-delta/95), brush=this.brush;
       brush.strength+=((brush.inside?1:0)-brush.strength)*follow;
       brush.x+=(brush.targetX-brush.x)*follow; brush.y+=(brush.targetY-brush.y)*follow;
@@ -1255,13 +1358,23 @@ class BusinessRussiaOrb extends HTMLElement {
       if (deforming && source && this.blend>0 && coverage>0 && this.surface.draw(source,this.orbSide,window.devicePixelRatio)) {
         this.el.skin.style.opacity=String(coverage);
       } else this.surface.clear();
-      const drifting=this.interaction.frame(delta/1000,phase,this.orbSide,window.devicePixelRatio,this.width,this.startH,this.width/2,this.centerY);
+      const drifting=this.interaction.frame(delta/1000,phase,this.orbSide,window.devicePixelRatio,this.width,this.startH,this.width/2,this.centerY,presentation);
       this.fieldAwake=deforming || drifting;
     }
-    if (this.elapsed<this.duration || (this.fieldAwake && !this.paused)) this.requestFrame(); else this.last=null;
+    if (recovering && presentation===0) {
+      this.membrane.clear();
+      this.interaction.clear();
+      this.surface.clear();
+      this.fieldAwake=false;
+    }
+    if (this.exitMotion && !this.fieldAwake) {
+      // Begin dispersal on the same frame the restored shape is reached.
+      this.drawExit(delta);
+    }
+    if ((!this.exitFrozen && this.elapsed<this.duration) || this.exitMotion || (this.fieldAwake && !this.paused)) this.requestFrame(); else this.last=null;
   }
   layout() {
-    if (!this.active || !this.width) return;
+    if (!this.active || !this.width || this.exitFrozen || this.exitMotion?.started) return;
     const p=clamp(this.elapsed/this.introDuration), e=this.el;
     const arrival=clamp(p/.54);
     const shellReveal=smooth((p-.115)/.43);
@@ -1271,6 +1384,8 @@ class BusinessRussiaOrb extends HTMLElement {
       this.setAttribute('data-rising','');
       this.dispatchEvent(new Event('orb-rise',{bubbles:true}));
     }
+    const previousDock=this.dockProgress;
+    this.dockProgress=dock;
     const height=this.startH+(this.endH-this.startH)*dock;
     const zoom=(this.endSide/this.startSide)**dock;
     const transform='translate(-50%,-50%) scale('+zoom+')';
@@ -1279,6 +1394,8 @@ class BusinessRussiaOrb extends HTMLElement {
     e.imprint.style.transform=e.shell.style.transform=transform;
     this.orbSide=this.startSide*zoom;
     e.flow.style.opacity=String(shellReveal);
+    if (dock>0 && dock!==previousDock)
+      this.dispatchEvent(new CustomEvent('orb-dock-progress',{bubbles:true,detail:dock}));
     e.scatter.style.top=this.centerY+'px';
     e.scatter.style.width=this.orbSide*.82+'px';
     e.scatter.disabled=shellReveal<.65 || this.paused || this.mq.matches;
